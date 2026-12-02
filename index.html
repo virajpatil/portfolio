@@ -7734,6 +7734,152 @@ ROADMAP SCROLL
   #hero .hx-track{transform:none}
 }
 
+  
+/* Hero spacing and infinity-loop layout refinement */
+#hero{
+  min-height:100vh;
+  padding:clamp(132px,14vh,164px) 0 56px;
+}
+#hero>.container{width:min(92%,var(--container));}
+#hero .hero-grid{
+  min-height:clamp(560px,68vh,700px);
+  display:block;
+}
+#hero .hero-content{
+  width:min(58%,720px);
+  max-width:720px;
+  padding:clamp(12px,2vh,24px) 0 0;
+  text-align:left;
+}
+#hero .hero-badge{margin-bottom:clamp(20px,2.6vh,28px);}
+#hero .hero h1,
+#hero h1{
+  max-width:760px;
+  margin:0 0 24px;
+  font-size:clamp(48px,5.1vw,72px);
+  line-height:1.08;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+#hero .hero-description{
+  max-width:620px;
+  margin:0 0 30px;
+  font-size:clamp(17px,1.35vw,20px);
+  line-height:1.72;
+}
+#hero .hero-actions{gap:16px;margin:0;align-items:center;}
+#hero .hero-visual{
+  left:74%;
+  top:clamp(100px,12vh,145px);
+  bottom:auto;
+  width:min(60%,820px);
+  height:clamp(430px,58vh,610px);
+  transform:translateX(-50%);
+}
+#hero .hx-stage{height:100%;min-height:0;--ps:clamp(130px,12vw,168px);}
+#hero .scroll-indicator{
+  bottom:210px;
+  z-index:10;
+}
+#hero .hero-metrics{margin-top:22px;}
+
+/* Tablet: preserve a clear text-first hierarchy, then show the full loop */
+@media(max-width:992px){
+  #hero{padding-top:132px;padding-bottom:48px;}
+  #hero .hero-grid{min-height:0;text-align:center;}
+  #hero .hero-content{
+    width:min(100%,760px);
+    margin:0 auto;
+    padding:0;
+    text-align:center;
+  }
+  #hero .hero-badge{margin-bottom:20px;}
+  #hero h1{
+    max-width:720px;
+    margin:0 auto 20px;
+    font-size:clamp(42px,6.2vw,58px);
+    line-height:1.08;
+  }
+  #hero .hero-description{max-width:650px;margin:0 auto 26px;}
+  #hero .hero-actions{justify-content:center;margin-bottom:0;}
+  #hero .hero-visual{
+    position:relative!important;
+    left:auto;top:auto;bottom:auto;
+    width:100%;height:clamp(300px,43vw,410px);
+    margin:8px auto 0!important;
+    transform:none;
+    pointer-events:none;
+  }
+  #hero .hx-stage{height:100%;min-height:0;--ps:clamp(112px,15vw,150px);}
+  #hero .scroll-indicator{
+    position:relative;
+    left:auto;bottom:auto;
+    transform:none;
+    margin:0 auto 26px;
+  }
+  #hero .hero-metrics{margin-top:8px;}
+}
+@media(max-width:768px){
+  #hero{min-height:0;padding:116px 0 42px;}
+  #hero .container{width:94%;}
+  #hero .hero-badge{font-size:13px;padding:9px 16px;margin-bottom:18px;}
+  #hero h1{
+    max-width:620px;
+    font-size:clamp(36px,8vw,46px);
+    line-height:1.12;
+    letter-spacing:-.04em;
+    margin-bottom:18px;
+  }
+  #hero .hero-description{
+    max-width:560px;
+    font-size:16px;
+    line-height:1.68;
+    margin-bottom:22px;
+  }
+  #hero .hero-actions{gap:12px;}
+  #hero .hero-actions .btn{min-width:0;padding:14px 22px;}
+  #hero .hero-visual{
+    width:100%;
+    height:clamp(260px,58vw,340px);
+    margin:10px auto 0!important;
+  }
+  #hero .hx-stage{--ps:clamp(96px,20vw,124px);}
+  #hero .hx-track{transform:perspective(900px) rotateX(7deg) scaleY(.90);}
+  #hero .hx-track-glow{stroke-width:54;}
+  #hero .hx-track-line{stroke-width:27;}
+  #hero .hx-track-rim{stroke-width:35;}
+  #hero .hx-node{width:42px;height:42px;}
+  #hero .hx-node i{font-size:19px;}
+  #hero .scroll-indicator{margin:0 auto 22px;gap:7px;}
+  #hero .mouse{width:27px;height:46px;}
+  #hero .hero-metrics{margin-top:8px;gap:14px;}
+}
+@media(max-width:480px){
+  #hero{padding-top:104px;padding-bottom:34px;}
+  #hero .container{width:92%;}
+  #hero .hero-badge{font-size:12px;padding:8px 13px;margin-bottom:16px;}
+  #hero h1{font-size:clamp(34px,9vw,40px);line-height:1.12;margin-bottom:16px;}
+  #hero .hero-description{font-size:15px;line-height:1.65;margin-bottom:20px;}
+  #hero .hero-actions{flex-direction:column;align-items:stretch;gap:10px;}
+  #hero .hero-actions .btn{width:100%;padding:13px 18px;}
+  #hero .hero-visual{
+    height:248px;
+    width:calc(100% + 8px);
+    margin:8px -4px 0!important;
+  }
+  #hero .hx-stage{--ps:88px;}
+  #hero .hx-track{transform:perspective(760px) rotateX(6deg) scaleY(.88);}
+  #hero .hx-track-glow{stroke-width:46;}
+  #hero .hx-track-line{stroke-width:23;}
+  #hero .hx-track-rim{stroke-width:30;}
+  #hero .hx-node{width:37px;height:37px;}
+  #hero .hx-node i{font-size:17px;}
+  #hero .hero-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hx-track{transform:none;}
+}
+
   </style>
   <script>
   (() => {
