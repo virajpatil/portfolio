@@ -7880,7 +7880,15 @@ ROADMAP SCROLL
   #hero .hx-track{transform:none;}
 }
 
-  </style>
+  
+/* Mobile hero clearance: keep the availability badge clear of the fixed navigation */
+@media (max-width: 768px) {
+  #hero { padding-top: 142px; }
+}
+@media (max-width: 480px) {
+  #hero { padding-top: 136px; }
+}
+</style>
   <script>
   (() => {
     const start = () => {
