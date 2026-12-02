@@ -855,7 +855,7 @@ HERO
 
         line-height: 1.8;
 
-        max-width: 640px;
+        /* max-width: 640px; */
 
         color: rgba(255, 255, 255, 0.9);
 
@@ -2425,23 +2425,23 @@ SIDEBAR
         background: rgba(255, 255, 255, 0.18);
       }
       /* TableTap brand mark — only the featured project index is changed */
-      .tabletap-project-logo {{
+      .tabletap-project-logo {
         overflow: hidden;
         padding: 7px;
         background: #fff;
         flex: 0 0 52px;
-      }}
+      }
 
-      .tabletap-project-logo img {{
+      .tabletap-project-logo img {
         display: block;
         width: 100%;
         height: 100%;
         object-fit: contain;
-      }}
+      }
 
-      .project-nav-item.active .tabletap-project-logo {{
+      .project-nav-item.active .tabletap-project-logo {
         background: #fff;
-      }}
+      }
 
 
       /*=========================================
@@ -3733,40 +3733,29 @@ FOOTER RESPONSIVE
           right: 18px;
           bottom: 18px;
         }
-        .scroll-indicator {
-            display:none;
+            .scroll-indicator {
+          display: none;
+        }
+      } /* closes @media (max-width: 768px) */
+
+      /* pause heavy animations while their section is off-screen */
+      .about-section:not(.section-visible) .about-orb,
+      .projects-section:not(.section-visible) .projects-glow,
+      .projects-section:not(.section-visible) .projects-grid,
+      .trusted-section:not(.section-visible)::before,
+      .trusted-section:not(.section-visible) .trusted-orb,
+      .roadmap-section:not(.section-visible) .roadmap::before {
+        animation-play-state: paused;
       }
 
-      .about-bg,
-.projects-background,
-.trusted-section::before,
-.roadmap::before{
-    animation-play-state:paused;
-}
-
-.section-visible .about-bg,
-.section-visible .projects-background,
-.section-visible .trusted-section::before,
-.section-visible .roadmap::before{
-    animation-play-state:running;
-}
-
-.hero-photo,
-.tech-node,
-.metric-card,
-.trusted-card,
-.browser-card,
-.roadmap-card,
-.stats-card,
-.glass-card{
-
-    will-change:transform;
-
-    transform:translateZ(0);
-
-    backface-visibility:hidden;
-
-}
+      .metric-card,
+      .trusted-card,
+      .browser-card,
+      .roadmap-card,
+      .stats-card,
+      .glass-card {
+        will-change: transform;
+      }
     </style>
     <script>
     const sectionObserver = new IntersectionObserver(entries=>{
@@ -3987,83 +3976,40 @@ LEFT COLUMN
 RIGHT COLUMN
 ====================================== -->
 
-            <div class="hero-visual">
-              <div class="portrait-wrapper">
-                <div class="portrait-glow"></div>
+          </div> <!-- end .hero-grid -->
 
-                <div class="portrait-aura"></div>
+          <div class="hero-visual">
+            <div class="hx-stage" id="hxStage">
+              <div class="hx-glow"></div>
 
-                <div class="glass-reflection"></div>
+              <svg class="hx-track" id="hxTrack" aria-hidden="true">
+                <defs>
+                  <linearGradient id="hxGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#bae6fd"/>
+                    <stop offset=".5" stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#60a5fa"/>
+                  </linearGradient>
+                </defs>
+                <path class="hx-track-glow"  id="hxGlow"></path>
+                <path class="hx-track-line"  id="hxLine"></path>
+                <path class="hx-track-pulse" id="hxPulse" pathLength="1000"></path>
+              </svg>
 
+              <span class="hx-ring"></span>
+
+              <div class="hx-photo">
                 <img
                   src="https://avatars.githubusercontent.com/u/749800?v=4"
                   alt="Viraj Patil, Senior Full Stack Developer based in Mumbai"
-                  class="hero-photo"
                   width="280"
                   height="280"
                   fetchpriority="high"
                   decoding="async"
                 />
-                <div class="photo-overlay"></div>
-                <div class="orbit-guide orbit-one"></div>
-
-                <div class="orbit-guide orbit-two"></div>
-
-                <div class="orbit-guide orbit-three"></div>
-                <div id="techOrbit">
-                  <!-- INNER -->
-                  <div class="orbit orbit-1">
-                    <div class="tech-node react">
-                      <i class="fa-brands fa-react"></i>
-                    </div>
-
-                    <div class="tech-node php">
-                      <i class="fa-brands fa-php"></i>
-                    </div>
-
-                    <div class="tech-node js">
-                      <i class="fa-brands fa-js"></i>
-                    </div>
-                  </div>
-
-                  <!-- MIDDLE -->
-                  <div class="orbit orbit-2">
-                    <div class="tech-node wordpress">
-                      <i class="fa-brands fa-wordpress"></i>
-                    </div>
-
-                    <div class="tech-node mysql">
-                      <i class="fa-solid fa-database"></i>
-                    </div>
-
-                    <div class="tech-node css">
-                      <i class="fa-brands fa-css3-alt"></i>
-                    </div>
-                  </div>
-
-                  <!-- OUTER -->
-                  <div class="orbit orbit-3">
-                    <div class="tech-node shopify">
-                      <i class="fa-brands fa-shopify"></i>
-                    </div>
-
-                    <div class="tech-node api">
-                      <i class="fa-solid fa-plug"></i>
-                    </div>
-
-                    <div class="tech-node ai">
-                      <i class="fa-solid fa-brain"></i>
-                    </div>
-                  </div>
-                </div>
               </div>
-
-              <!-- Technology Orbit
-Coming Next -->
-
-              <div id="orbitEngine"></div>
             </div>
           </div>
+          
           <!-- ======================================
 Scroll Indicator
 ====================================== -->
@@ -7635,5 +7581,245 @@ ROADMAP SCROLL
         healthObserver.observe(healthPanel);
       }
     </script>
+   <style id="hero-infinity-final">
+/* =========================================================
+   HERO INFINITY SKILL SYSTEM — isolated override
+   Keeps the original single-file portfolio and all sections.
+   ========================================================= */
+#hero{position:relative;isolation:isolate;overflow:hidden}
+#hero>.container{position:relative;z-index:5}
+#hero .hero-grid{position:relative;z-index:6;grid-template-columns:1fr;gap:0;    min-height: 100vh;}
+#hero .hero-content{position:relative;z-index:8;/*max-width:780px;*/}
+#hero .hero-visual{
+  position:absolute!important;z-index:3!important;pointer-events:none;
+  left:50%;top:clamp(118px,17vh,178px);bottom:clamp(74px,10vh,112px);
+  width:min(calc(100% - 48px),1440px);height:auto;margin:0!important;
+  transform:translateX(-50%);display:block!important;
+}
+#hero .hx-stage{
+  --ps:clamp(118px,12vw,168px);position:relative;width:100%;height:100%;min-height:350px;
+  max-width:none;aspect-ratio:auto;overflow:visible;isolation:isolate;
+}
+#hero .hx-glow{position:absolute;left:50%;top:50%;width:58%;height:75%;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(ellipse,rgba(147,197,253,.38),rgba(59,130,246,.12) 42%,transparent 72%);
+  filter:blur(42px);z-index:0;animation:hxAmbient 8s ease-in-out infinite alternate}
+#hero .hx-track{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;filter:drop-shadow(0 18px 20px rgba(3,20,70,.2))}
+#hero .hx-track-glow{fill:none;stroke:url(#hxGrad);stroke-width:66;stroke-linecap:round;stroke-linejoin:round;opacity:.22;filter:blur(15px)}
+#hero .hx-track-line{fill:none;stroke:url(#hxGrad);stroke-width:34;stroke-linecap:round;stroke-linejoin:round;opacity:.96;
+  filter:drop-shadow(0 8px 9px rgba(3,22,74,.24))}
+#hero .hx-track-pulse{fill:none;stroke:rgba(255,255,255,.96);stroke-width:3.2;stroke-linecap:round;
+  stroke-dasharray:72 928;filter:drop-shadow(0 0 7px #fff);animation:hxDashFlow 5.5s linear infinite}
+#hero .hx-ring{position:absolute;left:50%;top:50%;width:calc(var(--ps)*1.24);height:calc(var(--ps)*1.24);
+  transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.35);border-radius:50%;z-index:5;
+  box-shadow:0 0 0 9px rgba(255,255,255,.045),0 0 38px rgba(96,165,250,.28);animation:hxPhotoHalo 4.5s ease-in-out infinite}
+#hero .hx-photo{position:absolute;left:50%;top:50%;width:var(--ps);height:var(--ps);margin:calc(var(--ps)/-2) 0 0 calc(var(--ps)/-2);
+  border-radius:50%;overflow:hidden;z-index:99;border:5px solid rgba(255,255,255,.76);background:#1d4ed8;
+  box-shadow:0 16px 42px rgba(2,16,58,.42),0 0 0 10px rgba(255,255,255,.11),inset 0 0 24px rgba(255,255,255,.25);}
+#hero .hx-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%;
+  filter:grayscale(.12) saturate(1.02) brightness(.98) contrast(1.08)}
+#hero .hx-photo::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(140deg,rgba(120,190,255,.12),rgba(37,99,235,.18),rgba(7,44,139,.18))}
+#hero .hx-node{position:absolute;left:0;top:0;width:54px;height:54px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;z-index:6;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(205,226,255,.76));
+  border:1px solid rgba(255,255,255,.86);box-shadow:0 12px 30px rgba(3,22,74,.28),inset 0 2px 4px rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);will-change:transform,opacity,filter}
+#hero .hx-node i{font-size:25px;filter:drop-shadow(0 2px 3px rgba(20,40,90,.12))}
+#hero .hx-node.react i{color:#087ea4}#hero .hx-node.php i{color:#303f9f}#hero .hx-node.js i{color:#2525d8}
+#hero .hx-node.wordpress i{color:#21759b}#hero .hx-node.mysql i{color:#e58a12}#hero .hx-node.css i{color:#1572b6}
+#hero .hx-node.shopify i{color:#679b32}#hero .hx-node.api i{color:#168ac4}#hero .hx-node.ai i{color:#8b45d5}
+#hero .hero-metrics{position:relative;z-index:9}
+@keyframes hxDashFlow{to{stroke-dashoffset:-1000}}
+@keyframes hxAmbient{from{opacity:.55;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+@keyframes hxPhotoHalo{0%,100%{box-shadow:0 0 0 9px rgba(255,255,255,.045),0 0 30px rgba(96,165,250,.22)}50%{box-shadow:0 0 0 15px rgba(255,255,255,.075),0 0 48px rgba(96,165,250,.42)}}
+@media(max-width:992px){#hero .hero-visual{top:190px;bottom:100px;width:calc(100% - 32px)}#hero .hx-stage{min-height:300px}}
+@media(max-width:768px){
+  #hero .hero-visual{top:235px;bottom:110px;width:calc(100% - 20px)}
+  #hero .hx-stage{--ps:clamp(92px,23vw,124px);min-height:250px}
+  #hero .hx-track-glow{stroke-width:46}#hero .hx-track-line{stroke-width:23}#hero .hx-track-pulse{stroke-width:2.4}
+  #hero .hx-node{width:42px;height:42px}#hero .hx-node i{font-size:20px}
+  #hero .hero-content{max-width:100%}
+}
+@media(max-width:480px){#hero .hero-visual{top:260px;bottom:125px}#hero .hx-stage{min-height:220px;--ps:92px}}
+@media(prefers-reduced-motion:reduce){#hero .hx-track-pulse,#hero .hx-glow,#hero .hx-ring{animation:none!important}}
+
+/* 3D depth + reliable tablet/mobile stage sizing */
+#hero .hx-stage{
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  contain: layout paint;
+}
+#hero .hx-track{
+  transform: perspective(1400px) rotateX(9deg) scaleY(.94);
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 28px 22px rgba(2,12,42,.30))
+    drop-shadow(0 9px 5px rgba(12,42,110,.24));
+}
+#hero .hx-track-glow{
+  stroke-width:78;
+  opacity:.30;
+  filter:blur(18px) drop-shadow(0 18px 15px rgba(2,12,42,.22));
+}
+#hero .hx-track-line{
+  stroke-width:40;
+  filter:
+    drop-shadow(0 5px 2px rgba(255,255,255,.22))
+    drop-shadow(0 13px 9px rgba(2,12,42,.38))
+    drop-shadow(0 25px 20px rgba(5,25,85,.22));
+}
+#hero .hx-track-bevel{
+  fill:none;stroke:rgba(255,255,255,.40);stroke-width:3.2;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.82;
+  filter:drop-shadow(0 1px 2px rgba(4,20,70,.35));
+  pointer-events:none;
+}
+#hero .hx-track-rim{
+  fill:none;stroke:rgba(8,32,95,.28);stroke-width:47;
+  stroke-linecap:round;stroke-linejoin:round;opacity:.42;
+  filter:blur(3px);pointer-events:none;
+}
+#hero .hx-node{
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  transition:filter .25s ease;
+  box-shadow:
+    0 20px 34px rgba(1,13,49,.34),
+    0 7px 12px rgba(7,35,105,.22),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -5px 10px rgba(74,110,190,.16);
+}
+#hero .hx-photo{transform:translateZ(70px);box-shadow:
+  0 28px 55px rgba(1,12,43,.48),
+  0 0 0 10px rgba(255,255,255,.14),
+  inset 0 0 25px rgba(255,255,255,.28)}
+#hero .hx-ring{transform:translate(-50%,-50%) translateZ(45px)}
+#hero .hx-glow{filter:blur(48px);opacity:.85}
+@media(max-width:992px){
+  #hero .hero-visual{
+    top:190px;bottom:auto;height:clamp(300px,40vh,390px);
+    width:calc(100% - 32px);
+  }
+  #hero .hx-stage{height:100%;min-height:0;--ps:clamp(112px,15vw,150px)}
+  #hero .hx-track{transform:perspective(1100px) rotateX(8deg) scaleY(.92)}
+}
+@media(max-width:768px){
+  #hero .hero-visual{
+    top:225px;bottom:auto;height:clamp(260px,42vw,330px);
+    width:calc(100% - 24px);
+  }
+  #hero .hx-stage{height:100%;min-height:0;--ps:clamp(92px,19vw,124px)}
+  #hero .hx-track{transform:perspective(900px) rotateX(7deg) scaleY(.90)}
+  #hero .hx-track-glow{stroke-width:58}
+  #hero .hx-track-line{stroke-width:29}
+  #hero .hx-track-rim{stroke-width:37}
+  #hero .hx-node{width:44px;height:44px}
+  #hero .hx-node i{font-size:20px}
+}
+@media(max-width:480px){
+  #hero .hero-visual{
+    top:248px;height:252px;bottom:auto;width:calc(100% - 12px);
+  }
+  #hero .hx-stage{height:100%;min-height:0;--ps:88px}
+  #hero .hx-track{transform:perspective(760px) rotateX(6deg) scaleY(.88)}
+  #hero .hx-track-glow{stroke-width:48}
+  #hero .hx-track-line{stroke-width:24}
+  #hero .hx-track-rim{stroke-width:31}
+  #hero .hx-node{width:38px;height:38px}
+  #hero .hx-node i{font-size:18px}
+  #hero .hx-photo{transform:translateZ(52px)}
+  #hero .hx-ring{transform:translate(-50%,-50%) translateZ(34px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #hero .hx-track{transform:none}
+}
+
+  </style>
+  <script>
+  (() => {
+    const start = () => {
+      const stage = document.getElementById('hxStage');
+      const svg = document.getElementById('hxTrack');
+      const line = document.getElementById('hxLine');
+      if (!stage || !svg || !line || stage.dataset.infinityReady === 'true') return;
+      stage.dataset.infinityReady = 'true';
+
+      const defs = svg.querySelector('defs');
+      if (defs) {
+        const grad = defs.querySelector('#hxGrad');
+        if (grad) {
+          grad.innerHTML = '<stop offset="0%" stop-color="#22d3ee"/><stop offset="24%" stop-color="#2563eb"/><stop offset="48%" stop-color="#7c3aed"/><stop offset="70%" stop-color="#ec4899"/><stop offset="88%" stop-color="#fb4b63"/><stop offset="100%" stop-color="#fb923c"/>';
+          grad.setAttribute('x1','0%');grad.setAttribute('y1','0%');grad.setAttribute('x2','100%');grad.setAttribute('y2','0%');
+        }
+      }
+
+      const skills = [
+        ['react','fa-brands fa-react'],['php','fa-brands fa-php'],['js','fa-brands fa-js'],
+        ['wordpress','fa-brands fa-wordpress'],['mysql','fa-solid fa-database'],['css','fa-brands fa-css3-alt'],
+        ['shopify','fa-brands fa-shopify'],['api','fa-solid fa-plug'],['ai','fa-solid fa-brain']
+      ];
+      stage.querySelectorAll('.hx-node').forEach(n => n.remove());
+      skills.forEach(([name,icon]) => {
+        const node=document.createElement('div');node.className='hx-node '+name;node.setAttribute('aria-label',name);
+        const glyph=document.createElement('i');glyph.className=icon;glyph.setAttribute('aria-hidden','true');node.appendChild(glyph);stage.appendChild(node);
+      });
+
+      // A continuous figure-eight path, scaled by the SVG viewBox to fill the stage.
+      const d='M500 250 C390 42 80 28 80 250 C80 472 390 458 500 250 C610 42 920 28 920 250 C920 472 610 458 500 250';
+      ['hxGlow','hxLine','hxPulse'].forEach(id=>{const p=document.getElementById(id);if(p)p.setAttribute('d',d)});
+      if (!svg.querySelector('#hxRim')) {
+        const rim=document.createElementNS('http://www.w3.org/2000/svg','path');
+        rim.id='hxRim';rim.setAttribute('class','hx-track-rim');rim.setAttribute('d',d);
+        svg.insertBefore(rim,document.getElementById('hxGlow'));
+      }
+      if (!svg.querySelector('#hxBevel')) {
+        const bevel=document.createElementNS('http://www.w3.org/2000/svg','path');
+        bevel.id='hxBevel';bevel.setAttribute('class','hx-track-bevel');bevel.setAttribute('d',d);
+        svg.appendChild(bevel);
+      }
+      svg.setAttribute('viewBox','0 0 1000 500');svg.setAttribute('preserveAspectRatio','none');
+      const nodes=[...stage.querySelectorAll('.hx-node')];
+      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let raf=0, startTime=performance.now(), isVisible=true, paused=false, length=0;
+      const measure=()=>{try{length=line.getTotalLength()}catch(_){length=0}};
+      measure();
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else window.addEventListener('resize',measure,{passive:true});
+      if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting},{threshold:0.01}).observe(stage);
+      stage.addEventListener('pointerenter',()=>paused=true);stage.addEventListener('pointerleave',()=>paused=false);
+      const frame=(now)=>{
+        if(!document.hidden && isVisible && !paused && !reduce && length>0){
+          const elapsed=(now-startTime)/1000;
+          const rect=stage.getBoundingClientRect();
+          const sx=rect.width/1000, sy=rect.height/500;
+          nodes.forEach((node,i)=>{
+            const progress=((elapsed/22)+(i/nodes.length))%1;
+            const point=line.getPointAtLength(progress*length);
+            // Simulated depth: front half lifts and scales; back half recedes behind portrait.
+            const depth=Math.cos(progress*Math.PI*2);
+            const near=(depth+1)/2;
+            const x=point.x*sx, y=point.y*sy-depth*16;
+            const z=(depth*58).toFixed(1);
+            const scale=.70+near*.46;
+            node.style.transform=`translate3d(${x-node.offsetWidth/2}px,${y-node.offsetHeight/2}px,${z}px) scale(${scale})`;
+            node.style.zIndex=depth>0?12:4;
+            node.style.opacity=(.58+near*.42).toFixed(2);
+            node.style.filter=`blur(${((1-near)*1.05).toFixed(2)}px) drop-shadow(0 ${3+near*8}px ${7+near*12}px rgba(1,12,45,${(.18+near*.18).toFixed(2)}))`;
+          });
+        }
+        raf=requestAnimationFrame(frame);
+      };
+      if(reduce){
+        nodes.forEach((node,i)=>{
+          const p=line.getPointAtLength((i/nodes.length)*length), r=stage.getBoundingClientRect();
+          const side=(i%2===0)?1:-1;
+          node.style.transform=`translate3d(${p.x*r.width/1000-node.offsetWidth/2}px,${p.y*r.height/500-node.offsetHeight/2}px,${side*14}px)`;
+          node.style.opacity='1';
+        });
+      } else {raf=requestAnimationFrame(frame)}
+      window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  })();
+  </script>
   </body>
 </html>
