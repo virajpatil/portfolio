@@ -6280,13 +6280,19 @@ Foundation
 Header Scroll
 =====================================*/
 
-        window.addEventListener("scroll", () => {
-          if (window.scrollY > 60) {
-            header.classList.add("scrolled");
-          } else {
-            header.classList.remove("scrolled");
-          }
-        });
+        let headerIsScrolled = window.scrollY > 60;
+        header.classList.toggle("scrolled", headerIsScrolled);
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const nextState = window.scrollY > 60;
+            if (nextState === headerIsScrolled) return;
+            headerIsScrolled = nextState;
+            header.classList.toggle("scrolled", nextState);
+          },
+          { passive: true },
+        );
 
         /*=====================================
 Mobile Menu
@@ -6302,17 +6308,8 @@ Smooth Scroll
 =====================================*/
 
         document.querySelectorAll('a[href^="#"]').forEach((link) => {
-          link.addEventListener("click", function (e) {
-            const target = document.querySelector(this.getAttribute("href"));
-
-            if (!target) return;
-
-            e.preventDefault();
-
-            target.scrollIntoView({
-              behavior: "smooth",
-            });
-
+          link.addEventListener("click", function () {
+            /* Keep native anchor navigation: it is lighter for pointer and keyboard input. */
             mobileMenu.classList.remove("show");
             mobileToggle.setAttribute("aria-expanded", "false");
           });
@@ -6335,7 +6332,7 @@ Core Engine
               desynchronized: true,
             });
 
-            this.pixelRatio = Math.min(devicePixelRatio || 1, 2);
+            this.pixelRatio = Math.min(devicePixelRatio || 1, 1.5);
 
             this.width = 0;
 
@@ -6349,7 +6346,7 @@ Core Engine
 
             this.stars = [];
 
-            this.starCount = 270;
+            this.starCount = window.matchMedia("(max-width: 768px)").matches ? 72 : 145;
 
             this.orbitNodes = [];
 
@@ -7888,6 +7885,43 @@ ROADMAP SCROLL
 @media (max-width: 480px) {
   #hero { padding-top: 136px; }
 }
+
+/* Header stability + keyboard/INP interaction refinement */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.header {
+  transition: none;
+}
+.navbar {
+  transition: background-color .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.header.scrolled .navbar {
+  /* Keep the header's geometry identical so scroll state cannot cause a jump. */
+  padding: 14px 24px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 18px 42px rgba(15,23,42,.12);
+}
+.nav-links a:focus-visible,
+.mobile-toggle:focus-visible,
+.mobile-menu a:focus-visible,
+.nav-actions a:focus-visible {
+  outline: 3px solid #60a5fa;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+@media (max-width: 768px) {
+  .header { top: 12px; }
+  .navbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .header.scrolled .navbar { padding: 14px 24px; }
+  .mobile-menu.show {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255,255,255,.98);
+  }
+}
+
 </style>
   <script>
   (() => {
