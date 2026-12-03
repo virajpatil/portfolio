@@ -62,9 +62,12 @@ Icons
 ============================= -->
 
     <link
-      rel="stylesheet"
+      rel="preload"
+      as="style"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" /></noscript>
 
     <!-- =============================
 No JavaScript
@@ -1325,9 +1328,10 @@ GALAXY LAYERS
           transparent
         );
 
-        filter: blur(50px);
+        filter: blur(34px);
 
-        animation: auroraMove 20s linear infinite;
+        /* Static ambient layer avoids large-area transform repaint and CLS ambiguity. */
+        animation: none;
 
         mix-blend-mode: screen;
       }
@@ -7413,26 +7417,31 @@ ROADMAP SCROLL
       }
 
       document.querySelectorAll(".roadmap-card").forEach((card) => {
-        card.addEventListener("mousemove", (e) => {
-          const r = card.getBoundingClientRect();
-
-          const x = e.clientX - r.left;
-
-          const y = e.clientY - r.top;
-
-          const rx = (y - r.height / 2) / 15;
-
-          const ry = (r.width / 2 - x) / 15;
-
-          card.style.transform = `perspective(1200px)
- rotateX(${rx}deg)
- rotateY(${ry}deg)
- translateY(-10px)`;
-        });
-
-        card.addEventListener("mouseleave", () => {
+        let bounds = null;
+        let pointer = null;
+        let frame = 0;
+        const measure = () => { bounds = card.getBoundingClientRect(); };
+        card.addEventListener("pointerenter", measure, { passive: true });
+        card.addEventListener("pointermove", (e) => {
+          if (!bounds) measure();
+          pointer = { x: e.clientX, y: e.clientY };
+          if (frame) return;
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            if (!bounds || !pointer) return;
+            const x = pointer.x - bounds.left;
+            const y = pointer.y - bounds.top;
+            const rx = (y - bounds.height / 2) / 15;
+            const ry = (bounds.width / 2 - x) / 15;
+            card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px)`;
+          });
+        }, { passive: true });
+        card.addEventListener("pointerleave", () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = 0; pointer = null; bounds = null;
           card.style.transform = "";
-        });
+        }, { passive: true });
+        window.addEventListener("resize", () => { bounds = null; }, { passive: true });
       });
 
       const backTop = document.querySelector(".back-top");
@@ -7490,15 +7499,34 @@ ROADMAP SCROLL
 
         const ctx = canvas.getContext("2d");
 
-        let w, h;
+        let w = 0, h = 0;
         let particles = [];
+        let raf = 0;
+        let inView = true;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
         function resize() {
-          w = canvas.width = canvas.offsetWidth;
-          h = canvas.height = canvas.offsetHeight;
+          const rect = canvas.getBoundingClientRect();
+          w = Math.max(1, Math.round(rect.width));
+          h = Math.max(1, Math.round(rect.height));
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        window.addEventListener("resize", resize);
+        if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+        else window.addEventListener("resize", resize, { passive: true });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            if (inView && !raf && !document.hidden) raf = requestAnimationFrame(animate);
+            else if (!inView && raf) { cancelAnimationFrame(raf); raf = 0; }
+          }, { threshold: 0.01 }).observe(canvas);
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+          else if (!document.hidden && inView && !raf) raf = requestAnimationFrame(animate);
+        });
 
         resize();
 
@@ -7539,10 +7567,10 @@ ROADMAP SCROLL
             ctx.fill();
           });
 
-          requestAnimationFrame(animate);
+          raf = requestAnimationFrame(animate);
         }
 
-        animate();
+        if (inView && !document.hidden) raf = requestAnimationFrame(animate);
       })();
     </script>
 
@@ -7954,7 +7982,9 @@ html { scroll-behavior: smooth; }
 }
 #hero .hx-track-bevel{stroke:rgba(220,255,241,.48);}
 @media(prefers-reduced-motion:reduce){
-  #hero .hx-glow{filter:none;}
+  #hero .hx-glow{filter:none;animation:none;}
+  #hero .hx-ring{animation:none;}
+  #hero .hx-track-pulse{animation:none;}
 }
 /* Stable first paint: do not animate the hero units after they are already visible.
    The previous delayed fade caused a second visual entrance after initial paint. */
@@ -7964,6 +7994,8 @@ html { scroll-behavior: smooth; }
   opacity: 1 !important;
   visibility: visible;
 }
+/* Keep the hero aurora decorative but static while CLS is being addressed. */
+#hero .aurora { animation: none !important; transform: none !important; }
 
 </style>
   <script>
@@ -7975,15 +8007,12 @@ html { scroll-behavior: smooth; }
       if (!stage || !svg || !line || stage.dataset.infinityReady === 'true') return;
       stage.dataset.infinityReady = 'true';
 
-      const defs = svg.querySelector('defs');
-      if (defs) {
-        const grad = defs.querySelector('#hxGrad');
-        if (grad) {
-          grad.innerHTML = '<stop offset="0%" stop-color="#22c55e"/><stop offset="22%" stop-color="#10b981"/><stop offset="46%" stop-color="#14b8a6"/><stop offset="70%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#2563eb"/>';
-          grad.setAttribute('x1','0%');grad.setAttribute('y1','0%');grad.setAttribute('x2','100%');grad.setAttribute('y2','0%');
-        }
+      const grad = svg.querySelector('#hxGrad');
+      if (grad) {
+        grad.innerHTML = '<stop offset="0%" stop-color="#22c55e"/><stop offset="22%" stop-color="#10b981"/><stop offset="46%" stop-color="#14b8a6"/><stop offset="70%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#2563eb"/>';
+        grad.setAttribute('x1','0%'); grad.setAttribute('y1','0%');
+        grad.setAttribute('x2','100%'); grad.setAttribute('y2','0%');
       }
-
       const skills = [
         ['react','fa-brands fa-react'],['php','fa-brands fa-php'],['js','fa-brands fa-js'],
         ['wordpress','fa-brands fa-wordpress'],['mysql','fa-solid fa-database'],['css','fa-brands fa-css3-alt'],
@@ -7991,65 +8020,93 @@ html { scroll-behavior: smooth; }
       ];
       stage.querySelectorAll('.hx-node').forEach(n => n.remove());
       skills.forEach(([name,icon]) => {
-        const node=document.createElement('div');node.className='hx-node '+name;node.setAttribute('aria-label',name);
-        const glyph=document.createElement('i');glyph.className=icon;glyph.setAttribute('aria-hidden','true');node.appendChild(glyph);stage.appendChild(node);
+        const node = document.createElement('div');
+        node.className = 'hx-node ' + name;
+        node.setAttribute('aria-label', name);
+        const glyph = document.createElement('i');
+        glyph.className = icon; glyph.setAttribute('aria-hidden','true');
+        node.appendChild(glyph); stage.appendChild(node);
       });
 
-      // A continuous figure-eight path, scaled by the SVG viewBox to fill the stage.
-      const d='M500 250 C390 42 80 28 80 250 C80 472 390 458 500 250 C610 42 920 28 920 250 C920 472 610 458 500 250';
-      ['hxGlow','hxLine','hxPulse'].forEach(id=>{const p=document.getElementById(id);if(p)p.setAttribute('d',d)});
+      const path = 'M500 250 C390 42 80 28 80 250 C80 472 390 458 500 250 C610 42 920 28 920 250 C920 472 610 458 500 250';
+      ['hxGlow','hxLine','hxPulse'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('d', path); });
       if (!svg.querySelector('#hxRim')) {
-        const rim=document.createElementNS('http://www.w3.org/2000/svg','path');
-        rim.id='hxRim';rim.setAttribute('class','hx-track-rim');rim.setAttribute('d',d);
-        svg.insertBefore(rim,document.getElementById('hxGlow'));
+        const rim = document.createElementNS('http://www.w3.org/2000/svg','path');
+        rim.id = 'hxRim'; rim.setAttribute('class','hx-track-rim'); rim.setAttribute('d',path);
+        svg.insertBefore(rim, document.getElementById('hxGlow'));
       }
       if (!svg.querySelector('#hxBevel')) {
-        const bevel=document.createElementNS('http://www.w3.org/2000/svg','path');
-        bevel.id='hxBevel';bevel.setAttribute('class','hx-track-bevel');bevel.setAttribute('d',d);
+        const bevel = document.createElementNS('http://www.w3.org/2000/svg','path');
+        bevel.id = 'hxBevel'; bevel.setAttribute('class','hx-track-bevel'); bevel.setAttribute('d',path);
         svg.appendChild(bevel);
       }
-      svg.setAttribute('viewBox','0 0 1000 500');svg.setAttribute('preserveAspectRatio','none');
-      const nodes=[...stage.querySelectorAll('.hx-node')];
-      const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let raf=0, startTime=performance.now(), isVisible=true, paused=false, length=0;
-      const measure=()=>{try{length=line.getTotalLength()}catch(_){length=0}};
+      svg.setAttribute('viewBox','0 0 1000 500');
+      svg.setAttribute('preserveAspectRatio','none');
+
+      const nodes = [...stage.querySelectorAll('.hx-node')];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let raf = 0, startTime = performance.now(), isVisible = true, paused = false;
+      let length = 0, stageWidth = 0, stageHeight = 0;
+      let nodeSizes = [];
+      const measure = () => {
+        const rect = stage.getBoundingClientRect();
+        stageWidth = rect.width; stageHeight = rect.height;
+        nodeSizes = nodes.map(node => ({ w: node.offsetWidth, h: node.offsetHeight }));
+        try { length = line.getTotalLength(); } catch (_) { length = 0; }
+      };
       measure();
-      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage); else window.addEventListener('resize',measure,{passive:true});
-      if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{isVisible=entries[0].isIntersecting},{threshold:0.01}).observe(stage);
-      stage.addEventListener('pointerenter',()=>paused=true);stage.addEventListener('pointerleave',()=>paused=false);
-      const frame=(now)=>{
-        if(!document.hidden && isVisible && !paused && !reduce && length>0){
-          const elapsed=(now-startTime)/1000;
-          const rect=stage.getBoundingClientRect();
-          const sx=rect.width/1000, sy=rect.height/500;
-          nodes.forEach((node,i)=>{
-            const progress=((elapsed/22)+(i/nodes.length))%1;
-            const point=line.getPointAtLength(progress*length);
-            // Simulated depth: front half lifts and scales; back half recedes behind portrait.
-            const depth=Math.cos(progress*Math.PI*2);
-            const near=(depth+1)/2;
-            const x=point.x*sx, y=point.y*sy-depth*16;
-            const z=(depth*58).toFixed(1);
-            const scale=.70+near*.46;
-            node.style.transform=`translate3d(${x-node.offsetWidth/2}px,${y-node.offsetHeight/2}px,${z}px) scale(${scale})`;
-            node.style.zIndex=depth>0?12:4;
-            node.style.opacity=(.58+near*.42).toFixed(2);
-            node.style.filter=`blur(${((1-near)*1.05).toFixed(2)}px) drop-shadow(0 ${3+near*8}px ${7+near*12}px rgba(1,12,45,${(.18+near*.18).toFixed(2)}))`;
+      if ('ResizeObserver' in window) new ResizeObserver(measure).observe(stage);
+      else window.addEventListener('resize', measure, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible && !reduce && !raf && !document.hidden) raf = requestAnimationFrame(frame);
+          else if (!isVisible && raf) { cancelAnimationFrame(raf); raf = 0; }
+        }, { threshold: 0.01 }).observe(stage);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+        else if (!document.hidden && isVisible && !reduce && !raf) raf = requestAnimationFrame(frame);
+      });
+      stage.addEventListener('pointerenter', () => { paused = true; }, { passive: true });
+      stage.addEventListener('pointerleave', () => { paused = false; }, { passive: true });
+
+      const placeStatic = () => {
+        nodes.forEach((node, i) => {
+          const point = line.getPointAtLength((i / nodes.length) * length);
+          const side = i % 2 === 0 ? 1 : -1;
+          const size = nodeSizes[i] || { w: 0, h: 0 };
+          node.style.transform = `translate3d(${point.x * stageWidth / 1000 - size.w / 2}px,${point.y * stageHeight / 500 - size.h / 2}px,${side * 14}px)`;
+          node.style.opacity = '1';
+        });
+      };
+      const frame = (now) => {
+        if (!document.hidden && isVisible && !paused && !reduce && length > 0 && stageWidth > 0) {
+          const elapsed = (now - startTime) / 1000;
+          nodes.forEach((node, i) => {
+            const progress = ((elapsed / 22) + (i / nodes.length)) % 1;
+            const point = line.getPointAtLength(progress * length);
+            const depth = Math.cos(progress * Math.PI * 2);
+            const near = (depth + 1) / 2;
+            const size = nodeSizes[i] || { w: 0, h: 0 };
+            const x = point.x * stageWidth / 1000;
+            const y = point.y * stageHeight / 500 - depth * 16;
+            const z = depth * 58;
+            const scale = .70 + near * .46;
+            node.style.transform = `translate3d(${x-size.w/2}px,${y-size.h/2}px,${z}px) scale(${scale})`;
+            node.style.zIndex = depth > 0 ? 12 : 4;
+            node.style.opacity = (.58 + near * .42).toFixed(2);
           });
         }
-        raf=requestAnimationFrame(frame);
+        if (!document.hidden && isVisible && !reduce) raf = requestAnimationFrame(frame);
+        else raf = 0;
       };
-      if(reduce){
-        nodes.forEach((node,i)=>{
-          const p=line.getPointAtLength((i/nodes.length)*length), r=stage.getBoundingClientRect();
-          const side=(i%2===0)?1:-1;
-          node.style.transform=`translate3d(${p.x*r.width/1000-node.offsetWidth/2}px,${p.y*r.height/500-node.offsetHeight/2}px,${side*14}px)`;
-          node.style.opacity='1';
-        });
-      } else {raf=requestAnimationFrame(frame)}
-      window.addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
+      if (reduce) placeStatic();
+      else if (isVisible && !document.hidden) raf = requestAnimationFrame(frame);
+      window.addEventListener('pagehide', () => { if (raf) cancelAnimationFrame(raf); }, { once: true });
     };
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
   })();
   </script>
   </body>
