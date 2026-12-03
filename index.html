@@ -7922,6 +7922,21 @@ html { scroll-behavior: smooth; }
   }
 }
 
+
+/* Infinity skill-node alignment: keep the SVG ribbon and animated nodes
+   in the same coordinate plane. Depth remains on the nodes via translateZ. */
+#hero .hx-track {
+  transform: none !important;
+  transform-origin: 50% 50%;
+}
+#hero .hx-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+@media (max-width: 992px) {
+  #hero .hx-track { transform: none !important; }
+}
+
 </style>
   <script>
   (() => {
