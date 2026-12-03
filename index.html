@@ -4510,71 +4510,31 @@ TRUSTED EXPERIENCE
             </p>
           </div>
 
-          <div class="trusted-grid">
-            <!-- Colgate -->
-
-            <div class="trusted-card">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Colgate.svg/960px-Colgate.svg.png"
-                alt="Colgate"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h4>Colgate</h4>
+          <div class="trusted-marquee" aria-label="Brands and publications represented in industry experience">
+            <div class="trusted-track">
+              <div class="trusted-logo-group">
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Colgate.svg/960px-Colgate.svg.png" alt="Colgate" loading="lazy" decoding="async" /><h4>Colgate</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Godrej_Logo.svg/500px-Godrej_Logo.svg.png" alt="Godrej" loading="lazy" decoding="async" /><h4>Godrej</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Kotak_Mahindra_Group_logo.svg/960px-Kotak_Mahindra_Group_logo.svg.png" alt="Kotak" loading="lazy" decoding="async" /><h4>Kotak</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Logo_Sun_Pharmaceutical.png/500px-Logo_Sun_Pharmaceutical.png" alt="Sun Pharmaceutical" loading="lazy" decoding="async" /><h4>Sun Pharma</h4></div>
+                <div class="trusted-card"><i class="fa-solid fa-film" aria-hidden="true"></i><h4>Adlabs Entertainment</h4></div>
+                <div class="trusted-card"><i class="fa-solid fa-server" aria-hidden="true"></i><h4>Enterprise CMS</h4></div>
+                <div class="trusted-card trusted-wordmark vogue-mark" role="img" aria-label="Vogue"><span>VOGUE</span><h4>Vogue</h4></div>
+                <div class="trusted-card trusted-wordmark gq-mark" role="img" aria-label="GQ"><span>GQ</span><h4>GQ</h4></div>
+                <div class="trusted-card trusted-wordmark cnt-mark" role="img" aria-label="Condé Nast Traveller"><span>CONDÉ NAST</span><strong>TRAVELLER</strong><h4>Condé Nast Traveller</h4></div>
+              </div>
+              <div class="trusted-logo-group" aria-hidden="true">
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Colgate.svg/960px-Colgate.svg.png" alt="" loading="lazy" decoding="async" /><h4>Colgate</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Godrej_Logo.svg/500px-Godrej_Logo.svg.png" alt="" loading="lazy" decoding="async" /><h4>Godrej</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Kotak_Mahindra_Group_logo.svg/960px-Kotak_Mahindra_Group_logo.svg.png" alt="" loading="lazy" decoding="async" /><h4>Kotak</h4></div>
+                <div class="trusted-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Logo_Sun_Pharmaceutical.png/500px-Logo_Sun_Pharmaceutical.png" alt="" loading="lazy" decoding="async" /><h4>Sun Pharma</h4></div>
+                <div class="trusted-card"><i class="fa-solid fa-film" aria-hidden="true"></i><h4>Adlabs Entertainment</h4></div>
+                <div class="trusted-card"><i class="fa-solid fa-server" aria-hidden="true"></i><h4>Enterprise CMS</h4></div>
+                <div class="trusted-card trusted-wordmark vogue-mark"><span>VOGUE</span><h4>Vogue</h4></div>
+                <div class="trusted-card trusted-wordmark gq-mark"><span>GQ</span><h4>GQ</h4></div>
+                <div class="trusted-card trusted-wordmark cnt-mark"><span>CONDÉ NAST</span><strong>TRAVELLER</strong><h4>Condé Nast Traveller</h4></div>
+              </div>
             </div>
-
-            <!-- Godrej -->
-
-            <div class="trusted-card">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Godrej_Logo.svg/500px-Godrej_Logo.svg.png"
-                alt="Godrej"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h4>Godrej</h4>
-            </div>
-            <div class="trusted-card">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Kotak_Mahindra_Group_logo.svg/960px-Kotak_Mahindra_Group_logo.svg.png"
-                alt="Kotak"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h4>Kotak</h4>
-            </div>
-
-            <!-- Healthcare -->
-
-            <div class="trusted-card">
-              <img
-                src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Logo_Sun_Pharmaceutical.png/500px-Logo_Sun_Pharmaceutical.png"
-                alt="Sun Pharmaceutical"
-                loading="lazy"
-                decoding="async"
-              />
-
-              <h4>Sun Pharma</h4>
-            </div>
-            <!-- Adlabs -->
-
-            <div class="trusted-card">
-              <i class="fa-solid fa-film"></i>
-              <h4>Adlabs Entertainment</h4>
-            </div>
-
-            <!-- Enterprise -->
-
-            <div class="trusted-card">
-              <i class="fa-solid fa-server"></i>
-
-              <h4>Enterprise CMS</h4>
-            </div>
-
-            <!-- AI -->
           </div>
         </div>
       </section>
@@ -7997,6 +7957,61 @@ html { scroll-behavior: smooth; }
 /* Keep the hero aurora decorative but static while CLS is being addressed. */
 #hero .aurora { animation: none !important; transform: none !important; }
 
+
+
+      /* Industry experience: seamless, responsive logo marquee */
+      .trusted-marquee {
+        width: 100%;
+        overflow: hidden;
+        margin-top: 70px;
+        position: relative;
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+        mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+      }
+      .trusted-track {
+        display: flex;
+        width: max-content;
+        animation: trustedLogoScroll 42s linear infinite;
+        will-change: transform;
+      }
+      .trusted-logo-group {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: stretch;
+        gap: 24px;
+        padding-right: 24px;
+      }
+      .trusted-logo-group .trusted-card {
+        flex: 0 0 190px;
+        width: 190px;
+        height: 146px;
+        margin: 0;
+      }
+      .trusted-logo-group .trusted-card h4 { margin: 0; text-align: center; }
+      .trusted-logo-group .trusted-card img { max-width: 78%; height: 56px; margin-bottom: 14px; }
+      .trusted-wordmark { gap: 3px; color: #172554; }
+      .trusted-wordmark > span { display: block; line-height: 1; }
+      .vogue-mark > span { font-family: Georgia, 'Times New Roman', serif; font-size: 39px; font-weight: 700; letter-spacing: -2px; }
+      .gq-mark > span { font-family: Arial, sans-serif; font-size: 55px; line-height: .9; font-weight: 900; letter-spacing: -5px; }
+      .cnt-mark > span { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 700; letter-spacing: 1.1px; }
+      .cnt-mark > strong { font-family: Georgia, 'Times New Roman', serif; font-size: 22px; letter-spacing: .4px; line-height: 1; }
+      @keyframes trustedLogoScroll { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+      .trusted-marquee:hover .trusted-track,
+      .trusted-marquee:focus-within .trusted-track { animation-play-state: paused; }
+      @media (max-width: 768px) {
+        .trusted-marquee { margin-top: 42px; }
+        .trusted-track { animation-duration: 34s; }
+        .trusted-logo-group { gap: 14px; padding-right: 14px; }
+        .trusted-logo-group .trusted-card { flex-basis: 154px; width: 154px; height: 128px; border-radius: 20px; }
+        .trusted-logo-group .trusted-card img { height: 46px; }
+        .vogue-mark > span { font-size: 34px; }
+        .gq-mark > span { font-size: 48px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .trusted-track { animation: none; transform: none; }
+        .trusted-logo-group[aria-hidden="true"] { display: none; }
+        .trusted-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      }
 </style>
   <script>
   (() => {
