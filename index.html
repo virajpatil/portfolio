@@ -7937,6 +7937,25 @@ html { scroll-behavior: smooth; }
   #hero .hx-track { transform: none !important; }
 }
 
+
+
+/* Infinity loop palette: emerald → teal → sky → blue.
+   Keep the glow restrained so the ribbon stays crisp without costly blur. */
+#hero .hx-glow{
+  background:radial-gradient(ellipse,rgba(34,197,94,.25),rgba(20,184,166,.18) 34%,rgba(14,165,233,.12) 58%,transparent 76%);
+  filter:blur(34px);
+}
+#hero .hx-track-glow{
+  opacity:.22;
+  filter:blur(11px);
+}
+#hero .hx-track-line{
+  filter:drop-shadow(0 5px 2px rgba(255,255,255,.20)) drop-shadow(0 12px 9px rgba(2,12,42,.30));
+}
+#hero .hx-track-bevel{stroke:rgba(220,255,241,.48);}
+@media(prefers-reduced-motion:reduce){
+  #hero .hx-glow{filter:none;}
+}
 </style>
   <script>
   (() => {
@@ -7951,7 +7970,7 @@ html { scroll-behavior: smooth; }
       if (defs) {
         const grad = defs.querySelector('#hxGrad');
         if (grad) {
-          grad.innerHTML = '<stop offset="0%" stop-color="#22d3ee"/><stop offset="24%" stop-color="#2563eb"/><stop offset="48%" stop-color="#7c3aed"/><stop offset="70%" stop-color="#ec4899"/><stop offset="88%" stop-color="#fb4b63"/><stop offset="100%" stop-color="#fb923c"/>';
+          grad.innerHTML = '<stop offset="0%" stop-color="#22c55e"/><stop offset="22%" stop-color="#10b981"/><stop offset="46%" stop-color="#14b8a6"/><stop offset="70%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#2563eb"/>';
           grad.setAttribute('x1','0%');grad.setAttribute('y1','0%');grad.setAttribute('x2','100%');grad.setAttribute('y2','0%');
         }
       }
