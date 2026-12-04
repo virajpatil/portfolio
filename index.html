@@ -3993,6 +3993,12 @@ RIGHT COLUMN
                     <stop offset=".5" stop-color="#ffffff"/>
                     <stop offset="1" stop-color="#60a5fa"/>
                   </linearGradient>
+                  <linearGradient id="hxGlassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity=".78"/>
+                    <stop offset="28%" stop-color="#eaffff" stop-opacity=".34"/>
+                    <stop offset="58%" stop-color="#ffffff" stop-opacity=".08"/>
+                    <stop offset="100%" stop-color="#dbeafe" stop-opacity=".42"/>
+                  </linearGradient>
                 </defs>
                 <path class="hx-track-glow"  id="hxGlow"></path>
                 <path class="hx-track-line"  id="hxLine"></path>
@@ -4131,7 +4137,7 @@ Milestone 3.1
                 <p>
                   My project experience spans financial services, healthcare,
                   retail, eCommerce and education. I have also worked with
-                  Drupal CMS, including 2014 projects for Condé Nast titles
+                  Drupal CMS, including projects for Condé Nast titles
                   Vogue, GQ and Travel Magazine.
                 </p>
 
@@ -4613,8 +4619,7 @@ CAREER ROADMAP
                     Delivered digital products across finance, healthcare and
                     commerce by modernizing platforms, integrating business
                     systems and improving performance, usability and long-term
-                    maintainability. Earlier Drupal CMS project work in 2014
-                    included Condé Nast titles Vogue, GQ and Travel Magazine.
+                    maintainability. Earlier Drupal CMS project included Condé Nast titles Vogue, GQ and Travel Magazine.
                   </p>
 
                   <div class="roadmap-tags">
@@ -8012,6 +8017,56 @@ html { scroll-behavior: smooth; }
         .trusted-logo-group[aria-hidden="true"] { display: none; }
         .trusted-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
       }
+
+/* Swiss glass finish for the infinity ribbon: crisp refraction, restrained highlights,
+   and no additional large blur layers or geometry changes. */
+#hero .hx-track-line{
+  stroke-width:40;
+  opacity:.94;
+}
+#hero .hx-track-rim{
+  stroke:rgba(5,24,65,.34);
+  stroke-width:49;
+  opacity:.48;
+  filter:blur(2px);
+}
+#hero .hx-glass-sheen{
+  fill:none;
+  stroke:url(#hxGlassGrad);
+  stroke-width:13;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.58;
+  pointer-events:none;
+}
+#hero .hx-glass-edge{
+  fill:none;
+  stroke:rgba(255,255,255,.72);
+  stroke-width:1.65;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  opacity:.76;
+  pointer-events:none;
+}
+#hero .hx-node{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(219,239,255,.68));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    0 12px 24px rgba(2,18,55,.24),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -2px 5px rgba(58,105,170,.13);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+}
+@media (max-width:768px){
+  #hero .hx-glass-sheen{stroke-width:9;opacity:.52}
+  #hero .hx-glass-edge{stroke-width:1.2}
+  #hero .hx-node{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-reduced-motion:reduce){
+  #hero .hx-glass-sheen,#hero .hx-glass-edge{opacity:.5}
+}
+
 </style>
   <script>
   (() => {
@@ -8045,6 +8100,17 @@ html { scroll-behavior: smooth; }
 
       const path = 'M500 250 C390 42 80 28 80 250 C80 472 390 458 500 250 C610 42 920 28 920 250 C920 472 610 458 500 250';
       ['hxGlow','hxLine','hxPulse'].forEach(id => { const el = document.getElementById(id); if (el) el.setAttribute('d', path); });
+      if (!svg.querySelector('#hxGlassSheen')) {
+        const sheen = document.createElementNS('http://www.w3.org/2000/svg','path');
+        sheen.id = 'hxGlassSheen'; sheen.setAttribute('class','hx-glass-sheen'); sheen.setAttribute('d',path);
+        const pulse = document.getElementById('hxPulse');
+        svg.insertBefore(sheen, pulse || null);
+      }
+      if (!svg.querySelector('#hxGlassEdge')) {
+        const edge = document.createElementNS('http://www.w3.org/2000/svg','path');
+        edge.id = 'hxGlassEdge'; edge.setAttribute('class','hx-glass-edge'); edge.setAttribute('d',path);
+        svg.appendChild(edge);
+      }
       if (!svg.querySelector('#hxRim')) {
         const rim = document.createElementNS('http://www.w3.org/2000/svg','path');
         rim.id = 'hxRim'; rim.setAttribute('class','hx-track-rim'); rim.setAttribute('d',path);
